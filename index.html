@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ორიენტალი ყვავილები</title>
+<meta name="claude:search" content="Online storefront for a 24-hour flower shop in Tbilisi: a catalog of 85 bouquets, flower boxes and baskets with photos and prices in lari, category filters and price sorting, a cart and a demo checkout with recipient, address, delivery time and card message. Large flower photos on flat purple and white bands with magenta buttons, plus funeral wreaths and grave flower decoration, shop photos and contact details. Like a small florist e-commerce site.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Georgian:wght@400;600;700&family=Noto+Serif+Georgian:wght@600;700&family=Noto+Sans:wght@400;600;700&family=Noto+Serif:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#140a1f);--ink:light-dark(#1b1029,#f4eef8);--mute:light-dark(#5d5168,#c4b8cf);--line:light-dark(#ebe4f0,#2f2242);--soft:light-dark(#f5f0f8,#1b1027);--pur:light-dark(#5e2490,#2b1147);--mag:light-dark(#cf0077,#ff4fa8);--onmag:light-dark(#ffffff,#1b0613)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:76px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans Georgian","Noto Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Noto Serif Georgian","Noto Serif","Noto Sans Georgian",serif;line-height:1.1;margin:0}
+h2{font-size:clamp(28px,3.6vw,42px)}
+img{max-width:100%;display:block}
+[hidden]{display:none!important}
+a{color:inherit}
+.band{padding-block:clamp(32px,5vw,72px);padding-inline:max(5vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;border:2px solid var(--mag);background:var(--mag);color:var(--onmag);font:600 16px/1 "Noto Sans Georgian","Noto Sans",sans-serif;text-decoration:none;cursor:pointer}
+.btn.ghost{background:transparent;color:inherit;border-color:currentColor}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--mag);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
+header .in{display:flex;align-items:center;gap:20px;min-height:68px;padding-inline:max(5vw,16px);max-width:none}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;margin-right:auto}
+.brand img{width:44px;height:52px;object-fit:contain;background:#fff;border-radius:12px;padding:3px}
+.brand b{font:700 20px/1 "Noto Serif Georgian","Noto Serif",serif}
+header nav{display:flex;gap:22px}
+header nav a{text-decoration:none;color:var(--mute);font-weight:600}
+header nav a:hover{color:var(--ink)}
+.cartbtn{position:relative;min-height:44px;padding:0 16px;border-radius:999px;border:2px solid var(--line);background:var(--bg);display:flex;align-items:center;gap:8px;font-weight:600;cursor:pointer}
+.cartbtn svg{width:20px;height:20px}
+#cartn{min-width:22px;height:22px;padding:0 6px;border-radius:11px;background:var(--mag);color:var(--onmag);font-size:13px;line-height:22px;text-align:center}
+@media(max-width:760px){header nav{display:none}}
+.lang{position:relative;display:flex;align-items:center;gap:6px;min-height:44px;padding:0 0 0 12px;border-radius:999px;border:2px solid var(--line);font-weight:600;cursor:pointer}
+.lang svg{width:18px;height:18px;flex:none;color:var(--mute)}
+.lang select{appearance:none;-webkit-appearance:none;border:0;background:transparent;font-weight:600;font-size:15px;min-height:40px;padding:0 30px 0 0;cursor:pointer}
+.lang::after{content:"";position:absolute;right:14px;top:50%;width:7px;height:7px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:translateY(-70%) rotate(45deg);pointer-events:none}
+@media(max-width:480px){header .in{gap:10px}.cartbtn .cl{display:none}.cartbtn{padding:0 12px}.brand b{font-size:18px}}
+</style>
+<header>
+  <div class="in">
+    <a class="brand" href="#top"><img src="logo.jpg" alt="ორიენტალის ლოგო" data-i-alt="logoAlt"><b data-i="brand">ორიენტალი</b></a>
+    <nav aria-label="მთავარი" data-i-aria="navMain">
+      <a href="#catalog" data-i="navCatalog">კატალოგი</a>
+      <a href="#wreaths" data-i="navWreaths">გვირგვინები</a>
+      <a href="#shop" data-i="navShop">მაღაზია</a>
+      <a href="#contact" data-i="navContact">კონტაქტი</a>
+    </nav>
+    <label class="lang"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3Z"/></svg><select id="lang" aria-label="ენა" data-i-aria="langAria"><option value="ka">ქარ</option><option value="en">EN</option><option value="ru">RU</option></select></label>
+    <button type="button" class="cartbtn" id="openCart" aria-label="კალათა" data-i-aria="cart">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 7h12l-1.2 11.2a2 2 0 0 1-2 1.8H9.2a2 2 0 0 1-2-1.8L6 7Z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>
+      <span class="cl" data-i="cart">კალათა</span><span id="cartn" hidden>0</span>
+    </button>
+  </div>
+</header>
+
+<style>
+.hero{background:var(--pur);color:#fff}
+.hero .in{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hero .kick{margin:0 0 14px;font-weight:600;color:#f3d6ff}
+.hero h1{font-size:clamp(34px,5vw,54px);line-height:1.05}
+.hero .lead{font-size:18px;max-width:34em;margin:18px 0 26px;color:#f1e8f7}
+.hero .ctas{display:flex;flex-wrap:wrap;gap:12px}
+.hero .btn.ghost{color:#fff}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:34px;padding-top:24px;border-top:1px solid rgb(255 255 255/.25)}
+.facts b{display:block;font:700 clamp(18px,2.2vw,24px)/1.2 "Noto Serif Georgian","Noto Serif",serif}
+.facts span{font-size:14px;color:#e8dcf1}
+.hero figure{margin:0;position:relative}
+.hero figure img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:28px}
+.hero figcaption{position:absolute;left:16px;bottom:16px;background:#fff;color:#1b1029;border-radius:14px;padding:10px 14px;font-size:14px;max-width:80%}
+.hero figcaption b{display:block;font-size:16px}
+@media(max-width:860px){.hero .in{grid-template-columns:minmax(0,1fr)}.hero figure{order:-1}.hero figure img{aspect-ratio:5/4}}
+@media(max-width:480px){.facts{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.hero figcaption{font-size:13px;padding:8px 10px;left:10px;bottom:10px}.hero figcaption b{font-size:14px}}
+</style>
+<section class="band hero" id="top">
+  <div class="in">
+    <div>
+      <p class="kick" data-i="heroKick">ყვავილების მაღაზია · უნივერსიტეტის ქ. 1, თბილისი</p>
+      <h1 data-i="heroH1">ცოცხალი ყვავილები 24 საათი, მიტანით თბილისში</h1>
+      <p class="lead" data-i="heroLead">85 კომპოზიცია: თაიგულები, კოლოფები და კალათები ფოტოებით და ფასებით. აირჩიე, შეუკვეთე ონლაინ და მიმღებს მივუტანთ.</p>
+      <div class="ctas">
+        <a class="btn" href="#catalog" data-i="heroCta">კატალოგის ნახვა</a>
+        <a class="btn ghost" href="https://wa.me/995598003070" target="_blank" rel="noopener">WhatsApp</a>
+      </div>
+      <div class="facts">
+        <div><b>24/7</b><span data-i="fact1">ღიაა ყოველდღე, დღე და ღამე</span></div>
+        <div><b>85</b><span data-i="fact2">კომპოზიცია კატალოგში</span></div>
+        <div><b>598 00 30 70</b><span data-i="fact3">ტელეფონი და WhatsApp</span></div>
+      </div>
+    </div>
+    <figure>
+      <img id="heroImg" src="hero.jpg" alt="შერეული ვარდების თაიგული">
+      <figcaption><b id="heroName">შერეული ვარდების თაიგული</b>170 ₾</figcaption>
+    </figure>
+  </div>
+</section>
+
+<style>
+.cat .top{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:14px 24px;margin-bottom:20px}
+.cat .note{margin:8px 0 0;color:var(--mute)}
+.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:22px}
+#chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;flex:1 1 420px}
+.chip{flex:none;min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--bg);font-weight:600;cursor:pointer}
+.chip span{color:var(--mute);font-weight:400;margin-left:4px}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chip[aria-pressed=true] span{color:inherit;opacity:.75}
+.sort{display:flex;align-items:center;gap:8px;color:var(--mute)}
+.sort select{min-height:44px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);padding:0 12px;font-size:16px}
+#grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,190px),1fr));gap:22px 18px}
+@media(max-width:520px){#grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 12px}}
+.card{display:flex;flex-direction:column}
+.card .pic{padding:0;border:0;background:var(--soft);border-radius:18px;overflow:hidden;cursor:pointer;aspect-ratio:4/5}
+.card .pic img{width:100%;height:100%;object-fit:cover;transition:transform .3s}
+.card .pic:hover img{transform:scale(1.03)}
+.card h3{font:600 15px/1.35 "Noto Sans Georgian","Noto Sans",sans-serif;margin:10px 0 8px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.7em}
+.card .row{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:auto}
+.card .row b{font:700 18px/1 "Noto Serif Georgian","Noto Serif",serif}
+.add{min-height:44px;padding:0 14px;border-radius:999px;border:0;background:var(--mag);color:var(--onmag);font-weight:600;cursor:pointer}
+@media(max-width:520px){.add{padding:0 12px;font-size:14px}}
+</style>
+<section class="band cat" id="catalog">
+  <div class="in">
+    <div class="top">
+      <div>
+        <h2 data-i="catH2">კატალოგი</h2>
+        <p class="note" data-i="catNote">ფასები ლარშია. მიტანის ღირებულება ემატება მისამართის მიხედვით და მას მყიდველი იხდის.</p>
+      </div>
+      <p class="note" id="count"></p>
+    </div>
+    <div class="tools">
+      <div id="chips" role="group" aria-label="კატეგორიები" data-i-aria="cats"></div>
+      <label class="sort" for="sort"><span data-i="sortLbl">რიგი</span>
+        <select id="sort">
+          <option value="rec" data-i="sortRec">რეკომენდებული</option>
+          <option value="asc" data-i="sortAsc">ჯერ იაფი</option>
+          <option value="desc" data-i="sortDesc">ჯერ ძვირი</option>
+        </select>
+      </label>
+    </div>
+    <div id="grid"></div>
+  </div>
+</section>
+
+<style>
+.wr{background:var(--soft)}
+.wr .in{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);align-items:start}
+.wr p{color:var(--mute);max-width:36em}
+.feat{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;align-items:center;background:var(--bg);border-radius:22px;padding:14px;margin-top:22px}
+.feat img{border-radius:16px;aspect-ratio:1;object-fit:cover;width:100%}
+.feat h3{font-size:22px}
+.feat .price{font:700 28px/1 "Noto Serif Georgian","Noto Serif",serif;margin:12px 0 16px}
+.feat p{margin:6px 0 0}
+.gal{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.gal img{border-radius:16px;aspect-ratio:1;object-fit:cover;width:100%}
+.gal .wide{grid-column:span 2;grid-row:span 2}
+.wr .more{margin-top:18px;display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+@media(max-width:860px){.wr .in{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:420px){.feat{grid-template-columns:minmax(0,1fr)}}
+.grave{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:center;background:var(--bg);border-radius:22px;padding:18px}
+.grave img{border-radius:16px;aspect-ratio:1;object-fit:cover;width:100%}
+.grave h3{font-size:clamp(22px,2.4vw,28px)}
+.grave p{margin:10px 0 16px}
+@media(max-width:760px){.grave{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.grave>div{grid-column:1/-1}}
+</style>
+<section class="band wr" id="wreaths">
+  <div class="in">
+    <div>
+      <h2 data-i="wrH2">სამგლოვიარო გვირგვინები</h2>
+      <p data-i="wrP">თუ ვერ ჩამოდიხართ, გვირგვინი შეგიძლიათ დისტანციურად შეუკვეთოთ: ლენტზე თქვენს წარწერას დავწერთ და მითითებულ მისამართზე მივიტანთ.</p>
+      <div class="feat">
+        <img src="w1.jpg" alt="გვირგვინი სადგამზე ვარდისფერი გერბერებით" data-i-alt="wrFeatAlt" loading="lazy">
+        <div>
+          <h3 data-i="wrFeatH3">გვირგვინი სადგამზე</h3>
+          <p data-i="wrFeatSize">დიამეტრი 80 სმ, სიმაღლე 1.10 მ</p>
+          <div class="price">800 ₾</div>
+          <button type="button" class="add" data-add="w" data-i="add">კალათაში</button>
+        </div>
+      </div>
+      <div class="more">
+        <a class="btn ghost" href="https://wa.me/995598003070" target="_blank" rel="noopener" data-i="wrMore">სხვა ზომები და ფასები WhatsApp-ით</a>
+      </div>
+    </div>
+    <div class="gal">
+      <img class="wide" src="w3.jpg" alt="გვირგვინი წითელი ვარდებით და ანთურიუმით" data-i-alt="w3Alt" loading="lazy">
+      <img src="w2.jpg" alt="თეთრი გვირგვინი ლილიებით" data-i-alt="w2Alt" loading="lazy">
+      <img src="w4.jpg" alt="ღია ვარდისფერი გვირგვინი" data-i-alt="w4Alt" loading="lazy">
+      <img src="w5.jpg" alt="თეთრი გვირგვინი" data-i-alt="w5Alt" loading="lazy">
+      <img src="w6.jpg" alt="გვირგვინი წითელი და თეთრი ყვავილებით" data-i-alt="w6Alt" loading="lazy">
+      <img src="w7.jpg" alt="თეთრი გვირგვინი სადგამზე" data-i-alt="w7Alt" loading="lazy">
+    </div>
+    <div class="grave">
+      <div>
+        <h3 data-i="gvH3">საფლავის გაფორმება ყვავილებით</h3>
+        <p data-i="gvP">საფლავს ვაფორმებთ ცოცხალი ყვავილებით, სახელის ან წარწერის ჩათვლით. თუ ჩამოსვლას ვერ ახერხებთ, მოხსენიების დღეს, წლისთავზე ან დაბადების დღეზე ყვავილებს საფლავზე მივიტანთ და ფოტოს გამოგიგზავნით. ფასი შეთანხმებით.</p>
+        <a class="btn" id="graveWa" data-i="gvBtn" href="https://wa.me/995598003070?text=%E1%83%92%E1%83%90%E1%83%9B%E1%83%90%E1%83%A0%E1%83%AF%E1%83%9D%E1%83%91%E1%83%90%21%20%E1%83%9B%E1%83%90%E1%83%98%E1%83%9C%E1%83%A2%E1%83%94%E1%83%A0%E1%83%94%E1%83%A1%E1%83%94%E1%83%91%E1%83%A1%20%E1%83%A1%E1%83%90%E1%83%A4%E1%83%9A%E1%83%90%E1%83%95%E1%83%98%E1%83%A1%20%E1%83%92%E1%83%90%E1%83%A4%E1%83%9D%E1%83%A0%E1%83%9B%E1%83%94%E1%83%91%E1%83%90%20%E1%83%90%E1%83%9C%20%E1%83%A7%E1%83%95%E1%83%90%E1%83%95%E1%83%98%E1%83%9A%E1%83%94%E1%83%91%E1%83%98%E1%83%A1%20%E1%83%9B%E1%83%98%E1%83%A2%E1%83%90%E1%83%9C%E1%83%90%20%E1%83%A1%E1%83%90%E1%83%A4%E1%83%9A%E1%83%90%E1%83%95%E1%83%96%E1%83%94." target="_blank" rel="noopener">შეკვეთა WhatsApp-ით</a>
+      </div>
+      <img src="grave1.jpg" alt="საფლავი, გაფორმებული წითელი ვარდებით და სახელით" data-i-alt="gv1Alt" loading="lazy">
+      <img src="grave2.jpg" alt="ყვავილებით გაფორმებული საფლავი სხვა კუთხიდან" data-i-alt="gv2Alt" loading="lazy">
+    </div>
+  </div>
+</section>
+
+<style>
+.shop .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.shop p{color:var(--mute);max-width:36em}
+.shop ul{list-style:none;padding:0;margin:22px 0 0;display:grid;gap:12px}
+.shop li{display:flex;gap:12px;align-items:baseline}
+.shop li b{min-width:7.5em}
+.pics{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px 12px}
+.pics figure{margin:0}
+.pics img{width:100%;border-radius:18px;object-fit:cover;aspect-ratio:1}
+.pics figure:first-child{grid-column:span 2}
+.pics figure:first-child img{aspect-ratio:16/10}
+.pics figcaption{font-size:14px;color:var(--mute);margin-top:6px}
+@media(max-width:860px){.shop .in{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band shop" id="shop">
+  <div class="in">
+    <div>
+      <h2 data-i="shopH2">მაღაზია უნივერსიტეტის ქუჩაზე</h2>
+      <p data-i="shopP">ორიენტალი ღიაა 24 საათი, ყოველდღე. ყვავილებს ირჩევთ ადგილზე ან ონლაინ. ასევე ვამზადებთ გვირგვინებს და ყვავილებით ვაფორმებთ საფლავებს.</p>
+      <ul>
+        <li><b data-i="lblAddr">მისამართი</b><span data-i="addr">უნივერსიტეტის ქ. 1, თბილისი</span></li>
+        <li><b data-i="lblHours">საათები</b><span data-i="hours">24/7, ყოველდღე</span></li>
+        <li><b data-i="lblPhone">ტელეფონი</b><span>+995 598 00 30 70</span></li>
+      </ul>
+    </div>
+    <div class="pics">
+      <figure><img src="shop1.jpg" alt="მაღაზიის თაროები ყვავილებით" data-i-alt="shop1Alt" loading="lazy"><figcaption data-i="shop1Cap">მაღაზიის თაროები</figcaption></figure>
+      <figure><img src="shop2.jpg" alt="მაღაზია ქუჩის მხრიდან" data-i-alt="shop2Alt" loading="lazy"><figcaption data-i="shop2Cap">ქუჩის მხრიდან</figcaption></figure>
+      <figure><img src="roses1.jpg" alt="ახალი ვარდები მაღაზიაში" data-i-alt="shop3Alt" loading="lazy"><figcaption data-i="shop3Cap">ახალი ვარდები</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<style>
+.contact{background:var(--pur);color:#fff}
+.contact .grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin-top:26px}
+.contact .grid div{border-top:1px solid rgb(255 255 255/.3);padding-top:14px}
+.contact span{display:block;color:#e8dcf1;font-size:14px}
+.contact b{display:block;font:700 19px/1.3 "Noto Serif Georgian","Noto Serif",serif;margin:4px 0 8px;overflow-wrap:anywhere}
+.contact a{color:#fff;font-weight:600}
+footer{background:var(--pur);color:#e8dcf1;border-top:1px solid rgb(255 255 255/.2);font-size:14px}
+footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;padding-block:18px}
+@media(max-width:860px){.contact .grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.contact .grid{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band contact" id="contact">
+  <div class="in">
+    <h2 data-i="contactH2">კონტაქტი</h2>
+    <div class="grid">
+      <div><span data-i="lblAddr">მისამართი</span><b data-i="addr">უნივერსიტეტის ქ. 1, თბილისი</b><a href="https://www.google.com/maps/search/?api=1&amp;query=University%20St%201%2C%20Tbilisi" target="_blank" rel="noopener" data-i="mapLink">რუკაზე ნახვა</a></div>
+      <div><span data-i="lblPhone">ტელეფონი</span><b>+995 598 00 30 70</b><a href="tel:+995598003070" data-i="callLink">დარეკვა</a></div>
+      <div><span>WhatsApp</span><b>598 00 30 70</b><a href="https://wa.me/995598003070" target="_blank" rel="noopener" data-i="waLink">მიწერა</a></div>
+      <div><span>Facebook</span><b>ორიენტალი • Orientali</b><a href="https://www.facebook.com/Flowershoporientali" target="_blank" rel="noopener" data-i="fbLink">გვერდის ნახვა</a></div>
+    </div>
+  </div>
+</section>
+<footer><div class="in band" style="padding-block:18px"><span data-i="copy">© 2026 ორიენტალი</span><span data-i="paySoon">ონლაინ გადახდა მალე ჩაირთვება</span></div></footer>
+
+<style>
+dialog{border:0;border-radius:22px;padding:0;width:min(560px,94vw);max-height:90vh;background:var(--bg);color:var(--ink);box-shadow:0 20px 60px rgb(0 0 0/.35)}
+dialog::backdrop{background:rgb(20 10 31/.6)}
+.dh{position:sticky;top:0;z-index:1;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 20px;background:var(--bg);border-bottom:1px solid var(--line)}
+.dh h2{font-size:24px}
+.x{width:44px;height:44px;border-radius:50%;border:0;background:var(--soft);font-size:22px;line-height:1;cursor:pointer}
+.db{padding:18px 20px 22px}
+.df{position:sticky;bottom:0;padding:14px 20px;background:var(--bg);border-top:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:12px}
+.df b{font:700 22px/1 "Noto Serif Georgian","Noto Serif",serif}
+.df small{display:block;color:var(--mute)}
+@media(max-width:600px){dialog{width:100%;max-width:100%;margin:auto 0 0;border-radius:22px 22px 0 0;max-height:92vh}}
+#qv .db{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;align-items:start}
+#qv img{border-radius:16px;width:100%;aspect-ratio:4/5;object-fit:cover}
+#qv h3{font-size:22px}
+#qv .price{font:700 28px/1 "Noto Serif Georgian","Noto Serif",serif;margin:14px 0}
+@media(max-width:520px){#qv .db{grid-template-columns:minmax(0,1fr)}}
+.qty{display:inline-flex;align-items:center;border:1.5px solid var(--line);border-radius:999px}
+.qty button{width:44px;height:44px;border:0;background:none;font-size:20px;cursor:pointer}
+.qty span{min-width:28px;text-align:center;font-weight:700}
+#cartList{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+#cartList li{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:12px;align-items:center}
+#cartList img{width:64px;height:80px;object-fit:cover;border-radius:12px}
+#cartList p{margin:0;font-weight:600;line-height:1.3}
+#cartList small{color:var(--mute)}
+#cartList .empty{display:block;color:var(--mute);padding:20px 0}
+</style>
+<dialog id="qv" aria-labelledby="qvName">
+  <div class="dh"><h2 data-i="details">დეტალები</h2><button type="button" class="x" data-close aria-label="დახურვა" data-i-aria="close">×</button></div>
+  <div class="db">
+    <img id="qvImg" src="hero.jpg" alt="">
+    <div>
+      <h3 id="qvName"></h3>
+      <div class="price" id="qvPrice"></div>
+      <div class="qty"><button type="button" id="qvDec" aria-label="ერთით ნაკლები" data-i-aria="less">−</button><span id="qvQty">1</span><button type="button" id="qvInc" aria-label="ერთით მეტი" data-i-aria="more">+</button></div>
+      <p><button type="button" class="btn" id="qvAdd" data-i="addToCart">კალათაში დამატება</button></p>
+      <p style="color:var(--mute);font-size:14px" data-i="qvNote">თაიგულში ზოგიერთი ყვავილი შეიძლება შეიცვალოს იმავე ღირებულების მსგავსით, მარაგიდან გამომდინარე.</p>
+    </div>
+  </div>
+</dialog>
+
+<dialog id="cart" aria-labelledby="cartTitle">
+  <div class="dh"><h2 id="cartTitle" data-i="cart">კალათა</h2><button type="button" class="x" data-close aria-label="დახურვა" data-i-aria="close">×</button></div>
+  <div class="db"><ul id="cartList"></ul></div>
+  <div class="df"><div><small data-i="sumNoDel">ჯამი, მიტანის გარეშე</small><b id="cartSum">0 ₾</b></div><button type="button" class="btn" id="toCheckout" data-i="checkout">შეკვეთის გაფორმება</button></div>
+</dialog>
+
+<style>
+#co form{display:grid;gap:18px}
+fieldset{border:0;padding:0;margin:0;display:grid;gap:10px}
+legend{font:700 18px/1.2 "Noto Serif Georgian","Noto Serif",serif;margin-bottom:6px;padding:0}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+@media(max-width:480px){.two{grid-template-columns:minmax(0,1fr)}}
+label.f{display:grid;gap:4px;font-size:14px;color:var(--mute)}
+label.f input,label.f textarea,label.f select{min-height:46px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);padding:10px 12px;font-size:16px;color:var(--ink)}
+label.f textarea{min-height:84px;resize:vertical}
+.opt{display:flex;align-items:center;gap:10px;min-height:44px;padding:0 12px;border:1.5px solid var(--line);border-radius:12px;cursor:pointer}
+.opt input{width:20px;height:20px;accent-color:var(--mag)}
+.opt:has(input:checked){border-color:var(--mag)}
+.sum{background:var(--soft);border-radius:16px;padding:14px 16px;display:grid;gap:6px;font-size:15px}
+.sum div{display:flex;justify-content:space-between;gap:12px}
+.sum .t{font-weight:700;font-size:17px;border-top:1px solid var(--line);padding-top:8px;margin-top:4px}
+.demo{font-size:14px;color:var(--mute);margin:0}
+#doneText{white-space:pre-wrap;background:var(--soft);border-radius:16px;padding:14px 16px;font-size:15px;margin:14px 0}
+</style>
+<dialog id="co" aria-labelledby="coTitle">
+  <div class="dh"><h2 id="coTitle" data-i="checkout">შეკვეთის გაფორმება</h2><button type="button" class="x" data-close aria-label="დახურვა" data-i-aria="close">×</button></div>
+  <div class="db">
+    <form id="coForm" novalidate>
+      <fieldset>
+        <legend data-i="lgSender">ვინ აგზავნის</legend>
+        <div class="two">
+          <label class="f" for="sName"><span data-i="sName">თქვენი სახელი</span><input id="sName" name="sName" required autocomplete="name"></label>
+          <label class="f" for="sPhone"><span data-i="sPhone">თქვენი ტელეფონი</span><input id="sPhone" name="sPhone" type="tel" required autocomplete="tel" inputmode="tel"></label>
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend data-i="lgRecip">ვის მივუტანოთ</legend>
+        <div class="two">
+          <label class="f" for="rName"><span data-i="rName">მიმღების სახელი</span><input id="rName" name="rName" required></label>
+          <label class="f" for="rPhone"><span data-i="rPhone">მიმღების ტელეფონი</span><input id="rPhone" name="rPhone" type="tel" required inputmode="tel"></label>
+        </div>
+        <label class="f" for="addr"><span data-i="addrLbl">მისამართი თბილისში</span><input id="addr" name="addr" required placeholder="ქუჩა, სახლი, სადარბაზო, ბინა" data-i-ph="addrPh"></label>
+      </fieldset>
+      <fieldset>
+        <legend data-i="lgWhen">როდის</legend>
+        <label class="opt"><input type="radio" name="when" value="asap" checked> <span data-i="asap">რაც შეიძლება მალე</span></label>
+        <label class="opt"><input type="radio" name="when" value="later"> <span data-i="later">მითითებულ დროს</span></label>
+        <div class="two" id="whenBox" hidden>
+          <label class="f" for="dDate"><span data-i="date">თარიღი</span><input id="dDate" name="dDate" type="date"></label>
+          <label class="f" for="dTime"><span data-i="time">დრო</span><input id="dTime" name="dTime" type="time"></label>
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend data-i="lgCard">მისალოცი ბარათი</legend>
+        <label class="f" for="msg"><span data-i="msgLbl">ტექსტი ბარათზე (არასავალდებულო)</span><textarea id="msg" name="msg" maxlength="300"></textarea></label>
+        <label class="f" for="ribbon" id="ribbonBox" hidden><span data-i="ribbonLbl">ლენტის წარწერა გვირგვინზე</span><input id="ribbon" name="ribbon" maxlength="120"></label>
+        <label class="opt"><input type="checkbox" id="anon" name="anon"> <span data-i="anon">არ ვუთხრათ მიმღებს, ვინ აგზავნის</span></label>
+      </fieldset>
+      <fieldset>
+        <legend data-i="lgPay">გადახდა</legend>
+        <label class="opt"><input type="radio" name="pay" value="card" checked> <span data-i="payCard">ბარათით, ონლაინ</span></label>
+        <p class="demo" data-i="demoPay">სადემონსტრაციო ვერსია: ონლაინ გადახდა ჯერ არ არის ჩართული.</p>
+      </fieldset>
+      <div class="sum" id="coSum"></div>
+      <button type="submit" class="btn" data-i="confirm">შეკვეთის დადასტურება</button>
+    </form>
+  </div>
+</dialog>
+
+<dialog id="done" aria-labelledby="doneTitle">
+  <div class="dh"><h2 id="doneTitle" data-i="doneTitle">შეკვეთა მიღებულია</h2><button type="button" class="x" data-close aria-label="დახურვა" data-i-aria="close">×</button></div>
+  <div class="db">
+    <p id="doneNo" style="margin:0;font-weight:700"></p>
+    <div id="doneText"></div>
+    <p class="demo" data-i="demoDone">სადემონსტრაციო ვერსია: შეკვეთა ავტომატურად ჯერ არსად იგზავნება. მაღაზიამ რომ მიიღოს, გაუგზავნეთ WhatsApp-ით.</p>
+    <p style="display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 0"><a class="btn" id="doneWa" href="https://wa.me/995598003070" target="_blank" rel="noopener" data-i="sendWa">WhatsApp-ით გაგზავნა</a><button type="button" class="btn ghost" data-close data-i="closeBtn">დახურვა</button></p>
+  </div>
+</dialog>
+
+<style>
+#toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:14px;font-weight:600;width:max-content;max-width:calc(100vw - 32px);text-align:center;transition:.25s;z-index:50}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+.wa{position:fixed;right:16px;bottom:16px;width:56px;height:56px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 8px 24px rgb(0 0 0/.25);z-index:30}
+.wa svg{width:30px;height:30px}
+.wa{transition:opacity .2s,transform .2s}.wa.off{opacity:0;pointer-events:none;transform:scale(.8)}
+</style>
+<div id="toast" role="status" aria-live="polite"></div>
+<a class="wa" href="https://wa.me/995598003070" target="_blank" rel="noopener" aria-label="მოგვწერეთ WhatsApp-ში" data-i-aria="waAria">
+  <svg viewBox="0 0 32 32" aria-hidden="true"><path fill="#fff" d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3Zm0 23.6c-2 0-4-.5-5.7-1.6l-.4-.2-3.9 1 1-3.8-.3-.4A10.6 10.6 0 1 1 16 26.6Zm5.8-7.9c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7 0a8.7 8.7 0 0 1-4.3-3.8c-.3-.6.3-.5.9-1.7.1-.2 0-.4 0-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.6 3.6 0 0 0-1.1 2.7 6.3 6.3 0 0 0 1.3 3.3 14.4 14.4 0 0 0 5.5 4.9c2 .9 2.9 1 3.9.8a3.3 3.3 0 0 0 2.2-1.5 2.7 2.7 0 0 0 .2-1.5c-.1-.2-.3-.3-.6-.4Z"/></svg>
+</a>
+
+<script>
+{
+const P=[[1,"ჰორტენზიების კოლოფი ვარდებით",150,"x"],[2,"გვირილა",45,"b"],[3,"ვარდების კოლოფი",150,"x"],[4,"თეთრი ლილიის თაიგული",150,"b"],[5,"ფერადი სასაჩუქრე კოლოფი",270,"x"],[6,"დათუნია ბარნი",160,"o"],[7,"შერეული თაიგული",150,"b"],[8,"დიქსოფილის ფერადი კოლოფი",150,"x"],[9,"სასაჩუქრე კოლოფი (შოკოლადის შიგთავსით)",160,"x"],[10,"შერეული ყვავილის კოლოფი",180,"x"],[11,"თეთრი შერეული დიდი კოლოფი",200,"x"],[12,"ჰორტენზია კოლოფში",140,"x"],[13,"პატარა სასაჩუქრე თაიგული - თეთრი",20,"b"],[14,"თეთრი ქრიზანთემების თაიგული",110,"b"],[15,"სასაჩუქრე კოლოფი (შოკოლადის & კონიაკის შიგთავსით)",220,"x"],[16,"წინწკალის თაიგული",150,"b"],[17,"პატარა სასაჩუქრე თაიგული",20,"b"],[18,"სეზონური ფერადი თაიგული",280,"b"],[19,"შერეული თაიგული (დიდი)",160,"b"],[20,"კოლოფი #2",160,"x"],[21,"ქრიზანთემების და ლილიის თაიგული",195,"b"],[22,"ჯუჯა ვარდების თაიგული",150,"b"],[23,"კოლოფი #3",180,"x"],[24,"წითელი ვარდები და ჰორტენზია სასაჩუქრე კალათა",180,"k"],[25,"75 ვარდი",750,"b"],[26,"ლურჯი ქრიზანთემა და თეთრი ვარდი",145,"x"],[27,"თეთრი ვარდების კოლოფი",175,"x"],[28,"ვარდების თაიგული",160,"b"],[29,"შერეული კოლოფი",180,"x"],[30,"ჯუჯა ვარდების თაიგული (ვარდისფერი)",110,"b"],[31,"ვარდების თაიგული",95,"b"],[32,"ლიმონიუმის ფერადი კოლოფი",140,"x"],[33,"შერეული წითელი ვარდების კოლოფი",140,"x"],[34,"ფერადი ვარდების კალათა",600,"k"],[35,"ფერადი საქორწინო თაიგული",150,"b"],[36,"სასაჩუქრე ჩანთა",80,"o"],[37,"ჯუჯა ვარდების ფერადი კოლოფი",180,"x"],[38,"ფერადი ასტრომერიის თაიგული",90,"b"],[39,"დიდი კალათა ფერადი ვარდებით",900,"k"],[40,"თაიგული კოლოფში თეთრი ვარდებით",160,"x"],[41,"დიქსოფილის (პატარძლის თაიგული)",150,"b"],[42,"წინწკალის კოლოფი",60,"x"],[43,"ჯუჯა ვარდების თაიგული (ყვითელი)",110,"b"],[44,"ჯუჯა ვარდების კოლოფი დიდი",180,"x"],[45,"წითელი ვარდების კალათი",200,"k"],[46,"ფერადი შერეული თაიგული (დიდი)",180,"b"],[47,"შერეული კოლოფი",155,"x"],[48,"ფერადი შერეული კოლოფი",50,"x"],[49,"ჰორტენზიები კოლოფში (დიდი)",200,"x"],[50,"ფერადი ასტრის თაიგული",50,"b"],[51,"ჯუჯა ვარდების კოლოფი",140,"x"],[52,"კომპოზიცია კოლოფში",270,"x"],[53,"შერეული ვარდების თაიგული",170,"b"],[54,"ფერადი სეზონური თაიგული",55,"b"],[55,"ფერადი ველოსიპედი",100,"o"],[56,"ასტრომერიის თაიგული",80,"b"],[57,"თაიგული კოლოფში ყვითელი ჯუჯა ვარდებით",130,"x"],[58,"შერეული კალათა",115,"k"],[59,"ჯუჯა ვარდების კალათი",135,"k"],[60,"თაიგული კოლოფში",130,"x"],[61,"ანთოლიუმი 3 ც",100,"o"],[62,"თაიგული კოლოფში წითელი ვარდებით",130,"x"],[63,"ფერადი შერეული თაიგული",220,"b"],[64,"წითელი ვარდების კოლოფი",170,"x"],[65,"ქრიზანთემების ველოსიპედი (დიდი)",100,"o"],[66,"ერთი ვარდი",20,"o"],[67,"ვარდების და ლილიის კოლოფი",290,"x"],[68,"გულის ფორმის ვარდების კოლოფი",700,"x"],[69,"ფერადი ქრიზანთემების კოლოფი",120,"x"],[70,"იისფერი ვარდების ჩანთა",120,"o"],[71,"თეთრი და წითელი ვარდი",170,"b"],[72,"ვარდისფერი ასტრის კოლოფი, თეთრი ვარდებით",155,"x"],[73,"ასტრის კოლოფი თეთრი ვარდებით",155,"x"],[74,"კოლოფი #1",155,"x"],[75,"ფერადი შერეული კოლოფი",50,"x"],[76,"ყვავილები ველოსიპედზე",100,"o"],[77,"ეუსტომის კოლოფი (დიდი)",195,"x"],[78,"ქრიზანთემების თაიგული",140,"b"],[79,"ფერადი სასაჩუქრე კალათა",140,"k"],[80,"წინწკალის თაიგული პატარა",80,"b"],[81,"შერეული ფერადი კოლოფი",125,"x"],[82,"ფერადი ვარდების კოლოფი",250,"x"],[83,"ვარდისფერი თაიგული",60,"b"],[84,"გერბერის თაიგული",55,"b"],[85,"თეთრი ლილია",95,"b"]];
+const NM={en:["Hydrangea box with roses", "Chamomile bouquet", "Box of roses", "White lily bouquet", "Colorful gift box", "Barney the teddy bear", "Mixed bouquet", "Colorful baby's breath box", "Gift box (with chocolates)", "Mixed flower box", "Large white mixed box", "Hydrangea in a box", "Small gift bouquet – white", "White chrysanthemum bouquet", "Gift box (with chocolates & cognac)", "Baby's breath bouquet", "Small gift bouquet", "Seasonal colorful bouquet", "Mixed bouquet (large)", "Box #2", "Chrysanthemum and lily bouquet", "Spray rose bouquet", "Box #3", "Gift basket with red roses and hydrangea", "75 roses", "Blue chrysanthemums and white roses", "White rose box", "Rose bouquet", "Mixed box", "Spray rose bouquet (pink)", "Rose bouquet", "Colorful limonium box", "Mixed red rose box", "Basket of colorful roses", "Colorful wedding bouquet", "Gift bag", "Colorful spray rose box", "Colorful alstroemeria bouquet", "Large basket of colorful roses", "Bouquet box with white roses", "Baby's breath (bridal bouquet)", "Baby's breath box", "Spray rose bouquet (yellow)", "Spray rose box, large", "Basket of red roses", "Colorful mixed bouquet (large)", "Mixed box", "Colorful mixed box", "Hydrangeas in a box (large)", "Colorful aster bouquet", "Spray rose box", "Arrangement in a box", "Mixed rose bouquet", "Colorful seasonal bouquet", "Colorful flower bicycle", "Alstroemeria bouquet", "Bouquet box with yellow spray roses", "Mixed basket", "Spray rose basket", "Bouquet in a box", "Anthurium, 3 pcs", "Bouquet box with red roses", "Colorful mixed bouquet", "Red rose box", "Chrysanthemum bicycle (large)", "Single rose", "Roses and lilies box", "Heart-shaped rose box", "Colorful chrysanthemum box", "Purple roses in a bag", "White and red roses", "Pink aster box with white roses", "Aster box with white roses", "Box #1", "Colorful mixed box", "Flowers on a bicycle", "Eustoma box (large)", "Chrysanthemum bouquet", "Colorful gift basket", "Baby's breath bouquet, small", "Mixed colorful box", "Colorful rose box", "Pink bouquet", "Gerbera bouquet", "White lilies"],ru:["Коробка гортензий с розами", "Ромашки", "Коробка роз", "Букет белых лилий", "Яркая подарочная коробка", "Мишка Барни", "Сборный букет", "Коробка с цветной гипсофилой", "Подарочная коробка (с шоколадом)", "Коробка с разными цветами", "Большая белая сборная коробка", "Гортензия в коробке", "Маленький подарочный букет — белый", "Букет белых хризантем", "Подарочная коробка (с шоколадом и коньяком)", "Букет гипсофилы", "Маленький подарочный букет", "Сезонный яркий букет", "Сборный букет (большой)", "Коробка №2", "Букет из хризантем и лилий", "Букет кустовых роз", "Коробка №3", "Подарочная корзина с красными розами и гортензией", "75 роз", "Синие хризантемы и белые розы", "Коробка белых роз", "Букет роз", "Сборная коробка", "Букет кустовых роз (розовый)", "Букет роз", "Коробка цветного лимониума", "Коробка красных роз, микс", "Корзина разноцветных роз", "Яркий свадебный букет", "Подарочная сумка", "Коробка разноцветных кустовых роз", "Букет разноцветных альстромерий", "Большая корзина разноцветных роз", "Букет в коробке с белыми розами", "Гипсофила (букет невесты)", "Коробка гипсофилы", "Букет кустовых роз (жёлтый)", "Коробка кустовых роз, большая", "Корзина красных роз", "Яркий сборный букет (большой)", "Сборная коробка", "Яркая сборная коробка", "Гортензии в коробке (большая)", "Букет разноцветных астр", "Коробка кустовых роз", "Композиция в коробке", "Букет из разных роз", "Яркий сезонный букет", "Яркий цветочный велосипед", "Букет альстромерий", "Букет в коробке с жёлтыми кустовыми розами", "Сборная корзина", "Корзина кустовых роз", "Букет в коробке", "Антуриум, 3 шт.", "Букет в коробке с красными розами", "Яркий сборный букет", "Коробка красных роз", "Велосипед из хризантем (большой)", "Одна роза", "Коробка с розами и лилиями", "Коробка роз в форме сердца", "Коробка разноцветных хризантем", "Фиолетовые розы в сумке", "Белые и красные розы", "Коробка розовых астр с белыми розами", "Коробка астр с белыми розами", "Коробка №1", "Яркая сборная коробка", "Цветы на велосипеде", "Коробка эустомы (большая)", "Букет хризантем", "Яркая подарочная корзина", "Букет гипсофилы, маленький", "Сборная яркая коробка", "Коробка разноцветных роз", "Розовый букет", "Букет гербер", "Белые лилии"]};
+const T={en:{"logoAlt": "Orientali logo", "brand": "Orientali", "navMain": "Main", "navCatalog": "Catalog", "navWreaths": "Wreaths", "navShop": "Shop", "navContact": "Contact", "langAria": "Language", "cart": "Cart", "heroKick": "Flower shop · 1 University St, Tbilisi", "heroH1": "Fresh flowers 24/7, delivered across Tbilisi", "heroLead": "85 arrangements: bouquets, flower boxes and baskets, with photos and prices. Pick one, order online, and we'll deliver it to the recipient.", "heroCta": "View catalog", "fact1": "Open every day, day and night", "fact2": "arrangements in the catalog", "fact3": "Phone and WhatsApp", "catH2": "Catalog", "catNote": "Prices are in Georgian lari (₾). Delivery is charged extra depending on the address and is paid by the customer.", "cats": "Categories", "sortLbl": "Sort", "sortRec": "Recommended", "sortAsc": "Price: low to high", "sortDesc": "Price: high to low", "wrH2": "Funeral wreaths", "wrP": "If you can't come in person, you can order a wreath remotely: we'll write your message on the ribbon and deliver it to the address you give us.", "wrFeatAlt": "Wreath on a stand with pink gerberas", "wrFeatH3": "Wreath on a stand", "wrFeatSize": "Diameter 80 cm, height 1.10 m", "add": "Add", "wrMore": "Other sizes and prices on WhatsApp", "w3Alt": "Wreath with red roses and anthuriums", "w2Alt": "White wreath with lilies", "w4Alt": "Light pink wreath", "w5Alt": "White wreath", "w6Alt": "Wreath with red and white flowers", "w7Alt": "White wreath on a stand", "gvH3": "Grave decoration with flowers", "gvP": "We decorate graves with fresh flowers, including a name or inscription. If you can't come yourself, we'll take flowers to the grave on a memorial day, an anniversary or a birthday and send you a photo. Price on request.", "gvBtn": "Order via WhatsApp", "gv1Alt": "Grave decorated with red roses and a name", "gv2Alt": "The decorated grave from another angle", "shopH2": "Our shop on University Street", "shopP": "Orientali is open 24 hours a day, every day. Choose flowers in the shop or online. We also make wreaths and decorate graves with flowers.", "lblAddr": "Address", "addr": "1 University St, Tbilisi", "lblHours": "Hours", "hours": "24/7, every day", "lblPhone": "Phone", "shop1Alt": "Shop shelves with flowers", "shop1Cap": "Shop shelves", "shop2Alt": "The shop from the street", "shop2Cap": "From the street", "shop3Alt": "Fresh roses in the shop", "shop3Cap": "Fresh roses", "contactH2": "Contact", "mapLink": "View on map", "callLink": "Call", "waLink": "Message us", "fbLink": "Visit page", "copy": "© 2026 Orientali", "paySoon": "Online payment coming soon", "close": "Close", "details": "Details", "less": "One less", "more": "One more", "addToCart": "Add to cart", "qvNote": "Depending on stock, some flowers may be replaced with similar ones of the same value.", "sumNoDel": "Total, excluding delivery", "checkout": "Checkout", "lgSender": "Sender", "sName": "Your name", "sPhone": "Your phone", "lgRecip": "Recipient", "rName": "Recipient's name", "rPhone": "Recipient's phone", "addrLbl": "Address in Tbilisi", "addrPh": "Street, building, entrance, apartment", "lgWhen": "When", "asap": "As soon as possible", "later": "At a specific time", "date": "Date", "time": "Time", "lgCard": "Greeting card", "msgLbl": "Card message (optional)", "ribbonLbl": "Ribbon text for the wreath", "anon": "Don't tell the recipient who sent it", "lgPay": "Payment", "payCard": "By card, online", "demoPay": "Demo version: online payment isn't enabled yet.", "confirm": "Confirm order", "doneTitle": "Order received", "demoDone": "Demo version: the order isn't sent anywhere automatically yet. For the shop to receive it, send it via WhatsApp.", "sendWa": "Send via WhatsApp", "closeBtn": "Close", "waAria": "Message us on WhatsApp", "cat_all": "All", "cat_b": "Bouquets", "cat_x": "Boxes", "cat_k": "Baskets", "cat_o": "Other gifts", "detailsSfx": ": details", "cartEmpty": "Your cart is empty. Choose flowers from the catalog.", "added": "Added to cart: ", "delivery": "Delivery", "byAddr": "Depends on address", "total": "Total", "plusDel": "+ delivery", "phoneErr": "Enter the full number", "asapTxt": "As soon as possible", "order": "Order", "recip": "Recipient", "addrW": "Address", "timeW": "Time", "cardW": "Card", "ribbonW": "Ribbon", "anonW": "Sender: anonymous", "orderer": "Ordered by", "orderNo": "Order number: ", "langLine": "Language: English", "title": "Orientali — Flowers in Tbilisi 24/7", "graveText": "Hello! I'm interested in grave decoration or delivering flowers to a grave."},ru:{"logoAlt": "Логотип «Ориентали»", "brand": "Ориентали", "navMain": "Главное меню", "navCatalog": "Каталог", "navWreaths": "Венки", "navShop": "Магазин", "navContact": "Контакты", "langAria": "Язык", "cart": "Корзина", "heroKick": "Цветочный магазин · ул. Университетская, 1, Тбилиси", "heroH1": "Живые цветы круглосуточно с доставкой по Тбилиси", "heroLead": "85 композиций: букеты, коробки и корзины с фото и ценами. Выберите, закажите онлайн — и мы доставим получателю.", "heroCta": "Смотреть каталог", "fact1": "Открыто каждый день, днём и ночью", "fact2": "композиций в каталоге", "fact3": "Телефон и WhatsApp", "catH2": "Каталог", "catNote": "Цены указаны в лари (₾). Доставка оплачивается покупателем отдельно, стоимость зависит от адреса.", "cats": "Категории", "sortLbl": "Сортировка", "sortRec": "Рекомендуемые", "sortAsc": "Сначала дешевле", "sortDesc": "Сначала дороже", "wrH2": "Траурные венки", "wrP": "Если вы не можете приехать, венок можно заказать дистанционно: мы напишем ваш текст на ленте и доставим венок по указанному адресу.", "wrFeatAlt": "Венок на подставке с розовыми герберами", "wrFeatH3": "Венок на подставке", "wrFeatSize": "Диаметр 80 см, высота 1,10 м", "add": "В корзину", "wrMore": "Другие размеры и цены — в WhatsApp", "w3Alt": "Венок с красными розами и антуриумами", "w2Alt": "Белый венок с лилиями", "w4Alt": "Светло-розовый венок", "w5Alt": "Белый венок", "w6Alt": "Венок с красными и белыми цветами", "w7Alt": "Белый венок на подставке", "gvH3": "Оформление могилы цветами", "gvP": "Оформляем могилы живыми цветами, в том числе с именем или надписью. Если вы не можете приехать, в день поминовения, годовщину или день рождения мы отнесём цветы на могилу и пришлём вам фото. Цена по договорённости.", "gvBtn": "Заказать в WhatsApp", "gv1Alt": "Могила, украшенная красными розами и именем", "gv2Alt": "Украшенная цветами могила с другого ракурса", "shopH2": "Магазин на Университетской улице", "shopP": "«Ориентали» работает круглосуточно, без выходных. Цветы можно выбрать в магазине или онлайн. Мы также делаем венки и оформляем могилы цветами.", "lblAddr": "Адрес", "addr": "ул. Университетская, 1, Тбилиси", "lblHours": "Часы работы", "hours": "24/7, ежедневно", "lblPhone": "Телефон", "shop1Alt": "Полки магазина с цветами", "shop1Cap": "Полки магазина", "shop2Alt": "Магазин со стороны улицы", "shop2Cap": "Вид с улицы", "shop3Alt": "Свежие розы в магазине", "shop3Cap": "Свежие розы", "contactH2": "Контакты", "mapLink": "Открыть на карте", "callLink": "Позвонить", "waLink": "Написать", "fbLink": "Открыть страницу", "copy": "© 2026 Ориентали", "paySoon": "Онлайн-оплата скоро появится", "close": "Закрыть", "details": "Подробнее", "less": "На одну меньше", "more": "На одну больше", "addToCart": "Добавить в корзину", "qvNote": "В зависимости от наличия некоторые цветы могут быть заменены похожими той же стоимости.", "sumNoDel": "Итого, без доставки", "checkout": "Оформить заказ", "lgSender": "Отправитель", "sName": "Ваше имя", "sPhone": "Ваш телефон", "lgRecip": "Получатель", "rName": "Имя получателя", "rPhone": "Телефон получателя", "addrLbl": "Адрес в Тбилиси", "addrPh": "Улица, дом, подъезд, квартира", "lgWhen": "Когда доставить", "asap": "Как можно скорее", "later": "В указанное время", "date": "Дата", "time": "Время", "lgCard": "Открытка", "msgLbl": "Текст открытки (необязательно)", "ribbonLbl": "Надпись на ленте венка", "anon": "Не сообщать получателю, от кого", "lgPay": "Оплата", "payCard": "Картой онлайн", "demoPay": "Демо-версия: онлайн-оплата пока не подключена.", "confirm": "Подтвердить заказ", "doneTitle": "Заказ принят", "demoDone": "Демо-версия: заказ пока никуда не отправляется автоматически. Чтобы магазин его получил, отправьте его в WhatsApp.", "sendWa": "Отправить в WhatsApp", "closeBtn": "Закрыть", "waAria": "Напишите нам в WhatsApp", "cat_all": "Все", "cat_b": "Букеты", "cat_x": "Коробки", "cat_k": "Корзины", "cat_o": "Другие подарки", "detailsSfx": ": подробнее", "cartEmpty": "Корзина пуста. Выберите цветы в каталоге.", "added": "Добавлено в корзину: ", "delivery": "Доставка", "byAddr": "Зависит от адреса", "total": "Итого", "plusDel": "+ доставка", "phoneErr": "Введите полный номер", "asapTxt": "Как можно скорее", "order": "Заказ", "recip": "Получатель", "addrW": "Адрес", "timeW": "Время", "cardW": "Открытка", "ribbonW": "Лента", "anonW": "Отправитель: анонимно", "orderer": "Заказчик", "orderNo": "Номер заказа: ", "langLine": "Язык: русский", "title": "Ориентали — цветы в Тбилиси 24/7", "graveText": "Здравствуйте! Меня интересует оформление могилы или доставка цветов на могилу."}};
+const KA={cat_all:"ყველა",cat_b:"თაიგულები",cat_x:"კოლოფები",cat_k:"კალათები",cat_o:"სხვა საჩუქრები",detailsSfx:": დეტალები",cartEmpty:"კალათა ცარიელია. აირჩიეთ ყვავილები კატალოგიდან.",added:"კალათაში დაემატა: ",delivery:"მიტანა",byAddr:"მისამართის მიხედვით",total:"ჯამი",plusDel:"+ მიტანა",phoneErr:"შეიყვანეთ სრული ნომერი",asapTxt:"რაც შეიძლება მალე",order:"შეკვეთა",recip:"მიმღები",addrW:"მისამართი",timeW:"დრო",cardW:"ბარათი",ribbonW:"ლენტი",anonW:"გამგზავნი: ანონიმურად",orderer:"შემკვეთი",orderNo:"შეკვეთის ნომერი: ",langLine:"",title:"ორიენტალი ყვავილები",graveText:"გამარჯობა! მაინტერესებს საფლავის გაფორმება ან ყვავილების მიტანა საფლავზე."};
+const COUNT={ka:n=>n+" კომპოზიცია",en:n=>n+(n===1?" arrangement":" arrangements"),ru:n=>{const a=n%10,b=n%100;return n+" "+(a===1&&b!==11?"композиция":a>=2&&a<=4&&(b<12||b>14)?"композиции":"композиций")}};
+const LANGS=["ka","en","ru"],LKEY="orientali-lang";
+const WA="995598003070";
+const pad=n=>String(n).padStart(2,"0");
+const items=P.map(([n,name,price,c],ix)=>({id:"p"+pad(n),n,names:{ka:name,en:NM.en[ix],ru:NM.ru[ix]},price,c,img:"p"+pad(n)+".jpg"}));
+const all=items.concat([{id:"w",n:0,names:{ka:"გვირგვინი სადგამზე (Ø80 სმ, 1.10 მ)",en:"Wreath on a stand (Ø80 cm, 1.10 m)",ru:"Венок на подставке (Ø80 см, 1,10 м)"},price:800,c:"w",img:"w1.jpg"}]);
+const byId=Object.fromEntries(all.map(i=>[i.id,i]));
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const $=s=>document.querySelector(s);
+const KAH={};
+document.querySelectorAll("[data-i]").forEach(el=>{if(KAH[el.dataset.i]===undefined)KAH[el.dataset.i]=el.textContent});
+document.querySelectorAll("[data-i-alt]").forEach(el=>{if(KAH[el.dataset.iAlt]===undefined)KAH[el.dataset.iAlt]=el.alt});
+document.querySelectorAll("[data-i-aria]").forEach(el=>{if(KAH[el.dataset.iAria]===undefined)KAH[el.dataset.iAria]=el.getAttribute("aria-label")});
+document.querySelectorAll("[data-i-ph]").forEach(el=>{if(KAH[el.dataset.iPh]===undefined)KAH[el.dataset.iPh]=el.placeholder});
+T.ka=Object.assign(KAH,KA);
+let lang="ka";
+try{const q=new URLSearchParams(location.search).get("lang"),st=localStorage.getItem(LKEY);lang=LANGS.includes(q)?q:LANGS.includes(st)?st:"ka"}catch(e){}
+const t=k=>{const v=T[lang]&&T[lang][k];return v!=null?v:(T.ka[k]!=null?T.ka[k]:k)};
+const nm=i=>i.names[lang]||i.names.ka;
+const KEY="orientali-cart-v1";
+let cart={};
+try{cart=JSON.parse(localStorage.getItem(KEY)||"{}")||{}}catch(e){cart={}}
+for(const k of Object.keys(cart)){if(!byId[k]||!(cart[k]>0))delete cart[k]}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(cart))}catch(e){}};
+let cat="all",sort="rec",qvId=null,qvQty=1,toastT=0;
+
+const counts={all:items.length};
+items.forEach(i=>{counts[i.c]=(counts[i.c]||0)+1});
+function renderChips(){
+  $("#chips").innerHTML=["all","b","x","k","o"].map(k=>`<button type="button" class="chip" data-cat="${k}" aria-pressed="${k===cat}">${esc(t("cat_"+k))}<span>${counts[k]||0}</span></button>`).join("");
+}
+function renderGrid(){
+  let list=items.filter(i=>cat==="all"||i.c===cat);
+  if(sort==="asc")list=list.slice().sort((a,b)=>a.price-b.price);
+  if(sort==="desc")list=list.slice().sort((a,b)=>b.price-a.price);
+  $("#grid").innerHTML=list.map(i=>`<article class="card"><button type="button" class="pic" data-qv="${i.id}" aria-label="${esc(nm(i)+t("detailsSfx"))}"><img src="${i.img}" alt="${esc(nm(i))}" loading="lazy"></button><h3>${esc(nm(i))}</h3><div class="row"><b>${i.price} ₾</b><button type="button" class="add" data-add="${i.id}">${esc(t("add"))}</button></div></article>`).join("");
+  $("#count").textContent=COUNT[lang](list.length);
+}
+const nItems=()=>Object.values(cart).reduce((a,b)=>a+b,0);
+const subtotal=()=>Object.entries(cart).reduce((s,[id,q])=>s+byId[id].price*q,0);
+function renderBadge(){const n=nItems();$("#cartn").textContent=n;$("#cartn").hidden=!n}
+function renderCart(){
+  const ids=Object.keys(cart);
+  $("#cartList").innerHTML=ids.length?ids.map(id=>{const i=byId[id];return `<li><img src="${i.img}" alt=""><div><p>${esc(nm(i))}</p><small>${i.price} ₾ × ${cart[id]} = ${i.price*cart[id]} ₾</small></div><div class="qty"><button type="button" data-dec="${id}" aria-label="${esc(t("less"))}">−</button><span>${cart[id]}</span><button type="button" data-inc="${id}" aria-label="${esc(t("more"))}">+</button></div></li>`}).join(""):`<li class="empty">${esc(t("cartEmpty"))}</li>`;
+  $("#cartSum").textContent=subtotal()+" ₾";
+  $("#toCheckout").disabled=!ids.length;
+}
+function toast(m){const el=$("#toast");el.textContent=m;el.classList.add("on");clearTimeout(toastT);toastT=setTimeout(()=>el.classList.remove("on"),2200)}
+function add(id,q){cart[id]=(cart[id]||0)+q;save();renderBadge();renderCart();toast(t("added")+nm(byId[id]))}
+function showDlg(id){const d=document.getElementById(id);document.querySelectorAll("dialog[open]").forEach(x=>{if(x!==d)x.close()});if(!d.open)d.showModal()}
+function openQv(id){qvId=id;qvQty=1;const i=byId[id];$("#qvImg").src=i.img;$("#qvImg").alt=nm(i);$("#qvName").textContent=nm(i);$("#qvPrice").textContent=i.price+" ₾";$("#qvQty").textContent=qvQty;showDlg("qv")}
+function today(){const d=new Date();return d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate())}
+function summaryHtml(){
+  const rows=Object.entries(cart).map(([id,q])=>`<div><span>${esc(nm(byId[id]))} × ${q}</span><span>${byId[id].price*q} ₾</span></div>`).join("");
+  return rows+`<div><span>${esc(t("delivery"))}</span><span>${esc(t("byAddr"))}</span></div><div class="t"><span>${esc(t("total"))}</span><span>${subtotal()} ₾ ${esc(t("plusDel"))}</span></div>`;
+}
+function openCheckout(){
+  if(!nItems())return;
+  $("#coSum").innerHTML=summaryHtml();
+  $("#ribbonBox").hidden=!cart.w;
+  $("#dDate").min=today();
+  showDlg("co");
+}
+function setWhen(){const later=document.querySelector('input[name=when]:checked').value==="later";$("#whenBox").hidden=!later;$("#dDate").required=later;$("#dTime").required=later}
+function applyStatic(){
+  document.querySelectorAll("[data-i]").forEach(el=>{el.textContent=t(el.dataset.i)});
+  document.querySelectorAll("[data-i-alt]").forEach(el=>{el.alt=t(el.dataset.iAlt)});
+  document.querySelectorAll("[data-i-aria]").forEach(el=>{el.setAttribute("aria-label",t(el.dataset.iAria))});
+  document.querySelectorAll("[data-i-ph]").forEach(el=>{el.placeholder=t(el.dataset.iPh)});
+  document.documentElement.lang=lang;
+  document.title=t("title");
+  const h=byId.p53;$("#heroImg").alt=nm(h);$("#heroName").textContent=nm(h);
+  $("#graveWa").href="https://wa.me/"+WA+"?text="+encodeURIComponent(t("graveText"));
+  $("#lang").value=lang;
+}
+function setLang(l){
+  lang=LANGS.includes(l)?l:"ka";
+  try{localStorage.setItem(LKEY,lang)}catch(e){}
+  applyStatic();renderChips();renderGrid();renderCart();
+  if($("#co").open)$("#coSum").innerHTML=summaryHtml();
+  if(qvId&&$("#qv").open){const i=byId[qvId];$("#qvName").textContent=nm(i);$("#qvImg").alt=nm(i)}
+}
+
+document.addEventListener("click",e=>{
+  const el=e.target.closest("[data-add],[data-qv],[data-inc],[data-dec],[data-cat],[data-close]");
+  if(!el)return;
+  if(el.hasAttribute("data-add"))add(el.dataset.add,1);
+  else if(el.hasAttribute("data-qv"))openQv(el.dataset.qv);
+  else if(el.hasAttribute("data-inc")){cart[el.dataset.inc]++;save();renderBadge();renderCart()}
+  else if(el.hasAttribute("data-dec")){const id=el.dataset.dec;cart[id]--;if(cart[id]<1)delete cart[id];save();renderBadge();renderCart()}
+  else if(el.hasAttribute("data-cat")){cat=el.dataset.cat;renderChips();renderGrid()}
+  else if(el.hasAttribute("data-close"))el.closest("dialog").close();
+});
+document.querySelectorAll("dialog").forEach(d=>d.addEventListener("click",e=>{if(e.target===d)d.close()}));
+$("#lang").addEventListener("change",e=>setLang(e.target.value));
+$("#sort").addEventListener("change",e=>{sort=e.target.value;renderGrid()});
+$("#openCart").addEventListener("click",()=>{renderCart();showDlg("cart")});
+$("#toCheckout").addEventListener("click",openCheckout);
+$("#qvDec").addEventListener("click",()=>{qvQty=Math.max(1,qvQty-1);$("#qvQty").textContent=qvQty});
+$("#qvInc").addEventListener("click",()=>{qvQty++;$("#qvQty").textContent=qvQty});
+$("#qvAdd").addEventListener("click",()=>{add(qvId,qvQty);$("#qv").close()});
+document.querySelectorAll("input[name=when]").forEach(r=>r.addEventListener("change",setWhen));
+
+$("#coForm").addEventListener("submit",e=>{
+  e.preventDefault();
+  const f=e.target;
+  for(const id of ["sPhone","rPhone"]){const el=$("#"+id);const digits=el.value.replace(/\D/g,"");el.setCustomValidity(el.value&&digits.length<9?t("phoneErr"):"")}
+  if(!f.reportValidity())return;
+  const v=id=>$("#"+id).value.trim();
+  const later=document.querySelector('input[name=when]:checked').value==="later";
+  const when=later?v("dDate").split("-").reverse().join(".")+", "+v("dTime"):t("asapTxt");
+  const no="OR-"+Math.floor(1000+Math.random()*9000);
+  const lines=Object.entries(cart).map(([id,q])=>{const i=byId[id];return `• ${nm(i)}${i.n?" (#"+i.n+")":""} × ${q} = ${i.price*q} ₾`});
+  const txt=[`${t("order")} ${no}`,...lines,`${t("total")}: ${subtotal()} ₾ ${t("plusDel")}`,"",`${t("recip")}: ${v("rName")}, ${v("rPhone")}`,`${t("addrW")}: ${v("addr")}`,`${t("timeW")}: ${when}`,v("msg")?`${t("cardW")}: ${v("msg")}`:"",cart.w&&v("ribbon")?`${t("ribbonW")}: ${v("ribbon")}`:"",$("#anon").checked?t("anonW"):"",`${t("orderer")}: ${v("sName")}, ${v("sPhone")}`,t("langLine")].filter(Boolean).join("\n");
+  $("#doneNo").textContent=t("orderNo")+no;
+  $("#doneText").textContent=txt;
+  $("#doneWa").href="https://wa.me/"+WA+"?text="+encodeURIComponent(txt);
+  cart={};save();renderBadge();renderCart();f.reset();setWhen();
+  showDlg("done");
+});
+
+setLang(lang);renderBadge();setWhen();
+const waBtn=document.querySelector(".wa");
+if("IntersectionObserver" in window){const waIo=new IntersectionObserver(([en])=>waBtn.classList.toggle("off",en.isIntersecting),{threshold:0.1});waIo.observe(document.querySelector(".hero .ctas"))}
+}
+</script>
+</body>
+</html>
