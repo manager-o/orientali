@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="ka"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ყვავილების სია</title>
+<meta name="robots" content="noindex">
+<meta name="claude:search" content="Price list editor for the Orientali flower shop, in Georgian: 93 lines, each with a photo, the flower's name, an empty price field and a remove button. Removed items can be restored, and the finished list is copied or sent as text.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Georgian:wght@400;600;700&family=Noto+Serif+Georgian:wght@700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#140a1f);--ink:light-dark(#1b1029,#f4eef8);--mute:light-dark(#5d5168,#c4b8cf);--line:light-dark(#d8cbe2,#49365f);--soft:light-dark(#f5f0f8,#1f1230);--pur:#5e2490;--mag:light-dark(#cf0077,#ff4fa8);--on:light-dark(#fff,#1b0613)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;padding-bottom:96px;background:var(--bg);color:var(--ink);font:16px/1.5 "Noto Sans Georgian",system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Noto Serif Georgian",serif;line-height:1.15;margin:0}
+button,input,textarea{font:inherit;color:inherit}button{cursor:pointer}
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid var(--mag);outline-offset:2px}
+.b{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 20px;border-radius:999px;border:2px solid var(--mag);background:var(--mag);color:var(--on);font-weight:700;text-decoration:none}
+.b.g{background:transparent;color:inherit;border-color:var(--line)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+header{background:var(--pur);color:#fff;padding:24px max(16px,calc((100vw - 840px)/2))}
+header p{margin:10px 0 0;max-width:44em}
+.tabs{position:sticky;top:0;z-index:5;display:flex;gap:8px;padding:10px max(10px,calc((100vw - 840px)/2));background:var(--bg);border-bottom:1px solid var(--line);overflow-x:auto}
+.tabs button{flex:none;min-height:44px;padding:0 14px;border-radius:999px;border:1.5px solid var(--line);background:none;font-weight:600}
+.tabs [aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+</style>
+<header><h1>ყვავილების სია</h1><p>ცარიელ ადგილას ჩაწერე ფასი. თუ ყვავილი ამოსაღებია, დააჭირე „წაშლა“ და ხაზი გაქრება. ბოლოს დააჭირე „გაგზავნა“.</p></header>
+<div class="tabs"><button id="t-all" data-t="all"></button><button id="t-todo" data-t="todo"></button><button id="t-del" data-t="del"></button></div>
+<style>
+#list{max-width:860px;margin:auto;padding:0 max(10px,2vw)}
+.c{display:grid;grid-template-columns:84px minmax(0,1fr) 78px auto;gap:8px;align-items:center;padding:10px 0;border-bottom:1.5px solid var(--line)}
+.ph{border:0;padding:0;background:var(--soft);border-radius:12px;overflow:hidden;height:112px}
+.ph img{display:block;width:100%;height:100%;object-fit:cover}
+.c p{margin:0;font-size:14px;font-weight:600;line-height:1.35;overflow-wrap:break-word}
+.c small{display:block;color:var(--mute);font-weight:400;font-size:13px}
+.pr{position:relative}
+.pr input{width:100%;height:56px;border:2px solid var(--mag);border-radius:12px;background:var(--bg);padding:0 18px 0 7px;font-size:17px;font-weight:700}
+.pr input::placeholder{font-size:15px;font-weight:400;color:var(--mute)}
+.ok .pr input{border-color:#1f9d57}
+.pr i{position:absolute;right:6px;top:15px;font-style:normal;font-size:14px}
+.rm{height:56px;padding:0 7px;border-radius:12px;border:1.5px solid var(--line);background:var(--soft);font-weight:700;font-size:13px}
+
+.gone{grid-template-columns:84px minmax(0,1fr) auto}.gone .ph img{filter:grayscale(1);opacity:.55}
+#none{text-align:center;color:var(--mute);padding:40px 0}
+@media(min-width:700px){.c{grid-template-columns:150px minmax(0,1fr) 150px auto;gap:20px}.gone{grid-template-columns:150px minmax(0,1fr) auto}.ph{height:150px}.c p{font-size:18px}.rm{padding:0 20px;font-size:16px}.pr input{font-size:22px}}
+@media(max-width:385px){.c{grid-template-columns:60px minmax(0,1fr) 70px auto;gap:6px}.gone{grid-template-columns:72px minmax(0,1fr) auto}}
+#big{padding:0;background:none;width:auto;max-width:94vw}#big img{display:block;max-width:94vw;max-height:86vh;border-radius:16px}
+</style>
+<main id="list"></main>
+<style>
+#bar{position:fixed;inset:auto 0 0;z-index:6;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px max(14px,calc((100vw - 840px)/2));background:var(--bg);border-top:1px solid var(--line)}
+#toast{position:fixed;left:50%;bottom:88px;transform:translateX(-50%);z-index:7;display:flex;align-items:center;gap:14px;background:var(--ink);color:var(--bg);border-radius:14px;padding:6px 8px 6px 16px;width:max-content;max-width:calc(100vw - 24px)}
+#toast button{min-height:44px;padding:0 14px;border:0;border-radius:10px;background:var(--mag);color:var(--on);font-weight:700}
+dialog{border:0;border-radius:20px;padding:20px;width:min(520px,94vw);background:var(--bg);color:var(--ink)}
+dialog::backdrop{background:#140a1fb3}
+dialog textarea{width:100%;height:190px;margin:12px 0;border:1.5px solid var(--line);border-radius:12px;padding:10px;background:var(--soft)}
+dialog div{display:flex;flex-wrap:wrap;gap:10px}
+</style>
+<div id="bar"><b id="left"></b><button class="b" id="send">გაგზავნა</button></div>
+<div id="toast" role="status" hidden><span>წაიშალა</span><button id="undo">დაბრუნება</button></div>
+<dialog id="dlg" aria-labelledby="dh"><h2 id="dh">სია მზადაა</h2><p id="dn" style="margin:8px 0 0"></p><textarea id="out" readonly aria-label="გასაგზავნი სია"></textarea><div><a class="b" id="wa" target="_blank" rel="noopener">WhatsApp-ით გაგზავნა</a><button class="b g" id="copy">კოპირება</button><button class="b g" id="shut">დახურვა</button></div></dialog>
+<dialog id="big" aria-label="ფოტო"><img id="bi" alt=""></dialog>
+<script>
+{
+const I=[["1", "ჰორტენზიების კოლოფი ვარდებით", "p01.jpg"], ["2", "გვირილა", "p02.jpg"], ["3", "ვარდების კოლოფი", "p03.jpg"], ["4", "თეთრი ლილიის თაიგული", "p04.jpg"], ["5", "ფერადი სასაჩუქრე კოლოფი", "p05.jpg"], ["6", "დათუნია ბარნი", "p06.jpg"], ["7", "შერეული თაიგული", "p07.jpg"], ["8", "დიქსოფილის ფერადი კოლოფი", "p08.jpg"], ["9", "სასაჩუქრე კოლოფი (შოკოლადის შიგთავსით)", "p09.jpg"], ["10", "შერეული ყვავილის კოლოფი", "p10.jpg"], ["11", "თეთრი შერეული დიდი კოლოფი", "p11.jpg"], ["12", "ჰორტენზია კოლოფში", "p12.jpg"], ["13", "პატარა სასაჩუქრე თაიგული - თეთრი", "p13.jpg"], ["14", "თეთრი ქრიზანთემების თაიგული", "p14.jpg"], ["15", "სასაჩუქრე კოლოფი (შოკოლადის & კონიაკის შიგთავსით)", "p15.jpg"], ["16", "წინწკალის თაიგული", "p16.jpg"], ["17", "პატარა სასაჩუქრე თაიგული", "p17.jpg"], ["18", "სეზონური ფერადი თაიგული", "p18.jpg"], ["19", "შერეული თაიგული (დიდი)", "p19.jpg"], ["20", "კოლოფი #2", "p20.jpg"], ["21", "ქრიზანთემების და ლილიის თაიგული", "p21.jpg"], ["22", "ჯუჯა ვარდების თაიგული", "p22.jpg"], ["23", "კოლოფი #3", "p23.jpg"], ["24", "წითელი ვარდები და ჰორტენზია სასაჩუქრე კალათა", "p24.jpg"], ["25", "75 ვარდი", "p25.jpg"], ["26", "ლურჯი ქრიზანთემა და თეთრი ვარდი", "p26.jpg"], ["27", "თეთრი ვარდების კოლოფი", "p27.jpg"], ["28", "ვარდების თაიგული", "p28.jpg"], ["29", "შერეული კოლოფი", "p29.jpg"], ["30", "ჯუჯა ვარდების თაიგული (ვარდისფერი)", "p30.jpg"], ["31", "ვარდების თაიგული", "p31.jpg"], ["32", "ლიმონიუმის ფერადი კოლოფი", "p32.jpg"], ["33", "შერეული წითელი ვარდების კოლოფი", "p33.jpg"], ["34", "ფერადი ვარდების კალათა", "p34.jpg"], ["35", "ფერადი საქორწინო თაიგული", "p35.jpg"], ["36", "სასაჩუქრე ჩანთა", "p36.jpg"], ["37", "ჯუჯა ვარდების ფერადი კოლოფი", "p37.jpg"], ["38", "ფერადი ასტრომერიის თაიგული", "p38.jpg"], ["39", "დიდი კალათა ფერადი ვარდებით", "p39.jpg"], ["40", "თაიგული კოლოფში თეთრი ვარდებით", "p40.jpg"], ["41", "დიქსოფილის (პატარძლის თაიგული)", "p41.jpg"], ["42", "წინწკალის კოლოფი", "p42.jpg"], ["43", "ჯუჯა ვარდების თაიგული (ყვითელი)", "p43.jpg"], ["44", "ჯუჯა ვარდების კოლოფი დიდი", "p44.jpg"], ["45", "წითელი ვარდების კალათი", "p45.jpg"], ["46", "ფერადი შერეული თაიგული (დიდი)", "p46.jpg"], ["47", "შერეული კოლოფი", "p47.jpg"], ["48", "ფერადი შერეული კოლოფი", "p48.jpg"], ["49", "ჰორტენზიები კოლოფში (დიდი)", "p49.jpg"], ["50", "ფერადი ასტრის თაიგული", "p50.jpg"], ["51", "ჯუჯა ვარდების კოლოფი", "p51.jpg"], ["52", "კომპოზიცია კოლოფში", "p52.jpg"], ["53", "შერეული ვარდების თაიგული", "p53.jpg"], ["54", "ფერადი სეზონური თაიგული", "p54.jpg"], ["55", "ფერადი ველოსიპედი", "p55.jpg"], ["56", "ასტრომერიის თაიგული", "p56.jpg"], ["57", "თაიგული კოლოფში ყვითელი ჯუჯა ვარდებით", "p57.jpg"], ["58", "შერეული კალათა", "p58.jpg"], ["59", "ჯუჯა ვარდების კალათი", "p59.jpg"], ["60", "თაიგული კოლოფში", "p60.jpg"], ["61", "ანთოლიუმი 3 ც", "p61.jpg"], ["62", "თაიგული კოლოფში წითელი ვარდებით", "p62.jpg"], ["63", "ფერადი შერეული თაიგული", "p63.jpg"], ["64", "წითელი ვარდების კოლოფი", "p64.jpg"], ["65", "ქრიზანთემების ველოსიპედი (დიდი)", "p65.jpg"], ["66", "ერთი ვარდი", "p66.jpg"], ["67", "ვარდების და ლილიის კოლოფი", "p67.jpg"], ["68", "გულის ფორმის ვარდების კოლოფი", "p68.jpg"], ["69", "ფერადი ქრიზანთემების კოლოფი", "p69.jpg"], ["70", "იისფერი ვარდების ჩანთა", "p70.jpg"], ["71", "თეთრი და წითელი ვარდი", "p71.jpg"], ["72", "ვარდისფერი ასტრის კოლოფი, თეთრი ვარდებით", "p72.jpg"], ["73", "ასტრის კოლოფი თეთრი ვარდებით", "p73.jpg"], ["74", "კოლოფი #1", "p74.jpg"], ["75", "ფერადი შერეული კოლოფი", "p75.jpg"], ["76", "ყვავილები ველოსიპედზე", "p76.jpg"], ["77", "ეუსტომის კოლოფი (დიდი)", "p77.jpg"], ["78", "ქრიზანთემების თაიგული", "p78.jpg"], ["79", "ფერადი სასაჩუქრე კალათა", "p79.jpg"], ["80", "წინწკალის თაიგული პატარა", "p80.jpg"], ["81", "შერეული ფერადი კოლოფი", "p81.jpg"], ["82", "ფერადი ვარდების კოლოფი", "p82.jpg"], ["83", "ვარდისფერი თაიგული", "p83.jpg"], ["84", "გერბერის თაიგული", "p84.jpg"], ["85", "თეთრი ლილია", "p85.jpg"], ["გ1", "გვირგვინი სადგამზე, ვარდისფერი გერბერებით (80 სმ, სიმაღლე 1.10 მ)", "w1.jpg"], ["გ2", "თეთრი გვირგვინი ლილიებით", "w2.jpg"], ["გ3", "გვირგვინი წითელი ვარდებით და ანთურიუმით", "w3.jpg"], ["გ4", "ღია ვარდისფერი გვირგვინი", "w4.jpg"], ["გ5", "თეთრი გვირგვინი", "w5.jpg"], ["გ6", "გვირგვინი წითელი და თეთრი ყვავილებით", "w6.jpg"], ["გ7", "თეთრი გვირგვინი სადგამზე", "w7.jpg"], ["ს1", "საფლავის გაფორმება ყვავილებით", "grave1.jpg"]],K="orientali-fasebi-1",$=i=>document.getElementById(i);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
+let S={},tab="all",last=null,tm=0;
+const st=id=>S[id]||(S[id]={});
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}window.claude?.hot?.snapshot?.(()=>S)};
+const todo=i=>!S[i[0]]?.x&&!S[i[0]]?.p;
+function nums(){
+  const d=I.filter(i=>S[i[0]]?.x).length,t=I.filter(todo).length;
+  $("t-all").textContent="ყველა "+(I.length-d);$("t-todo").textContent="შესავსები "+t;$("t-del").textContent="წაშლილი "+d;
+  document.querySelectorAll("[data-t]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.t===tab));
+  $("left").textContent=t?"დარჩა "+t:"ყველა შევსებულია";
+}
+function card(i){const[id,nm,f]=i,s=S[id]||{};
+  return `<article class="c ${s.x?"gone":s.p?"ok":""}" data-id="${id}"><button class="ph" data-big aria-label="ფოტოს გადიდება"><img src="${f}" alt="${esc(nm)}" loading="lazy"></button><p><small>№ ${id}</small>${esc(nm)}</p>${s.x?`<button class="rm" data-back>დაბრუნება</button>`:`<div class="pr"><input id="p-${id}" inputmode="decimal" enterkeyhint="next" autocomplete="off" placeholder="ფასი" aria-label="ფასი ლარში" value="${esc(s.p||"")}"><i>₾</i></div><button class="rm" data-rm>წაშლა</button>`}</article>`}
+function draw(){
+  const L=I.filter(i=>tab==="del"?S[i[0]]?.x:tab==="todo"?todo(i):!S[i[0]]?.x);
+  $("list").innerHTML=L.map(card).join("")||'<p id="none">აქ არაფერია</p>';nums()}
+function gone(id,x){st(id).x=x?1:0;save()}
+function toast(id){last=id;$("toast").hidden=false;clearTimeout(tm);tm=setTimeout(()=>{$("toast").hidden=true},6000)}
+$("list").addEventListener("input",e=>{const c=e.target.closest(".c");if(!c)return;const s=st(c.dataset.id);
+  if(e.target.matches("input")){const v=e.target.value.replace(",",".").replace(/[^0-9.]/g,"");if(v!==e.target.value)e.target.value=v;s.p=v;c.classList.toggle("ok",!!v)}
+  save();nums()});
+$("list").addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.matches(".pr input")){e.preventDefault();const a=[...document.querySelectorAll(".pr input")],n=a[a.indexOf(e.target)+1];n?n.focus():e.target.blur()}});
+$("list").addEventListener("click",e=>{const c=e.target.closest(".c");if(!c)return;const id=c.dataset.id;
+  if(e.target.closest("[data-big]")){$("bi").src=c.querySelector("img").src;$("big").showModal();return}
+  if(e.target.closest("[data-rm]")){gone(id,1);c.remove();nums();toast(id)}
+  else if(e.target.closest("[data-back]")){gone(id,0);c.remove();nums()}
+  if(!$("list").children.length)draw()});
+$("undo").addEventListener("click",()=>{gone(last,0);$("toast").hidden=true;const y=scrollY;draw();scrollTo(0,y)});
+document.querySelector(".tabs").addEventListener("click",e=>{const b=e.target.closest("[data-t]");if(b){tab=b.dataset.t;draw();scrollTo(0,0)}});
+function text(){const o=["ყვავილების სია"],m=[];
+  for(const[id,nm]of I){const s=S[id]||{},r=s.n!=null&&s.n.trim()&&s.n.trim()!==nm?" ("+s.n.trim()+")":"";
+    if(s.x)o.push(id+": X");else if(s.p)o.push(id+": "+s.p+r);else{m.push(id);if(r)o.push(id+": ?"+r)}}
+  if(m.length)o.push("შეუვსებელი: "+m.join(", "));return[o.join("\n"),m.length]}
+$("send").addEventListener("click",()=>{const[t,m]=text();$("out").value=t;$("dn").textContent=m?"ჯერ შეუვსებელია "+m+" პოზიცია. ასეც შეგიძლია გაგზავნა.":"ყველა პოზიცია შევსებულია.";$("wa").href="https://wa.me/?text="+encodeURIComponent(t);$("copy").textContent="კოპირება";$("dlg").showModal()});
+$("copy").addEventListener("click",async()=>{try{await navigator.clipboard.writeText($("out").value);$("copy").textContent="დაკოპირდა"}catch(e){$("out").focus();$("out").select();$("copy").textContent=document.execCommand("copy")?"დაკოპირდა":"მონიშნულია, დააკოპირე"}});
+$("big").addEventListener("click",()=>$("big").close());
+$("shut").addEventListener("click",()=>$("dlg").close());
+const start=d=>{try{S=JSON.parse(localStorage.getItem(K))||{}}catch(e){}if(d&&Object.keys(d).length)S=d;draw()};
+start();window.claude?.hot?.ready?.(d=>{if(d&&Object.keys(d).length)start(d)});
+}
+</script></body></html>
